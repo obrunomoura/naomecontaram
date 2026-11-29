@@ -32,6 +32,19 @@ brand/             # arquivos originais da identidade visual
 | `/tiktok`, `/tt` | TikTok |
 | `/whatsapp`, `/grupo`, `/promocoes` | Grupo de promoções no WhatsApp |
 
+## Links de entrada (para métricas)
+
+Cada rede usa um link próprio que abre a mesma página. No Web Analytics,
+o relatório **Paths** mostra quantas visitas vieram de cada um.
+
+| Onde colocar | Link |
+|---|---|
+| Bio do Instagram | `naomecontaram.com.br/de/instagram` |
+| Bio do TikTok | `naomecontaram.com.br/de/tiktok` |
+| Links do canal no YouTube | `naomecontaram.com.br/de/youtube` |
+| Descrição dos vídeos do YouTube | `naomecontaram.com.br/de/video` |
+| Descrição do grupo do WhatsApp | `naomecontaram.com.br/de/whatsapp` |
+
 ## Deploy
 
 - Cloudflare Pages conectado a este repositório, branch `main`.
