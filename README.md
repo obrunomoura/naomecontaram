@@ -27,9 +27,9 @@ brand/             # arquivos originais da identidade visual
 
 | Caminho | Destino |
 |---|---|
-| `/youtube`, `/yt` | YouTube |
-| `/instagram`, `/ig` | Instagram |
-| `/tiktok`, `/tt` | TikTok |
+| `/yt` | YouTube |
+| `/ig` | Instagram |
+| `/tt` | TikTok |
 | `/whatsapp`, `/grupo`, `/promocoes` | Grupo de promoções no WhatsApp |
 
 ## Links de entrada (para métricas)
@@ -39,11 +39,11 @@ o relatório **Paths** mostra quantas visitas vieram de cada um.
 
 | Onde colocar | Link |
 |---|---|
-| Bio do Instagram | `naomecontaram.com.br/i` |
-| Bio do TikTok | `naomecontaram.com.br/t` |
-| Links do canal no YouTube | `naomecontaram.com.br/y` |
-| Descrição dos vídeos do YouTube | `naomecontaram.com.br/v` |
-| Descrição do grupo do WhatsApp | `naomecontaram.com.br/w` |
+| Bio do Instagram | `naomecontaram.com.br/insta` |
+| Bio do TikTok | `naomecontaram.com.br/tiktok` |
+| Links do canal no YouTube | `naomecontaram.com.br/youtube` |
+| Descrição dos vídeos do YouTube | `naomecontaram.com.br/videos` |
+| Descrição do grupo do WhatsApp | `naomecontaram.com.br/zap` |
 
 No Instagram e nos links do canal do YouTube, use o campo **Título** do link
 com o texto `naomecontaram.com.br`: assim o caminho fica invisível no perfil.
