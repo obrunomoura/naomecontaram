@@ -1,20 +1,16 @@
 # Links de ENTRADA (o que vai na bio de cada rede).
 # Mostram a mesma página, mas com um caminho próprio, para o
 # Web Analytics separar as visitas por origem (relatório "Paths").
-# i = Instagram, t = TikTok, y = canal do YouTube, v = vídeos, w = WhatsApp
-/i  /  200
-/t  /  200
-/y  /  200
-/v  /  200
-/w  /  200
+/insta    /  200
+/tiktok   /  200
+/youtube  /  200
+/videos   /  200
+/zap      /  200
 
 # Links de SAÍDA: atalhos que levam direto para cada rede.
 # Se o convite do grupo mudar, troque aqui e no index.html.
-/youtube    https://www.youtube.com/@EssaNaoMeContaram                  302
 /yt         https://www.youtube.com/@EssaNaoMeContaram                  302
-/instagram  https://www.instagram.com/naomecontaram_/                   302
 /ig         https://www.instagram.com/naomecontaram_/                   302
-/tiktok     https://www.tiktok.com/@naomecontaram                       302
 /tt         https://www.tiktok.com/@naomecontaram                       302
 /whatsapp   https://chat.whatsapp.com/BigDtYu1N9v0a0xTMQBu4R?mode=gi_t  302
 /grupo      https://chat.whatsapp.com/BigDtYu1N9v0a0xTMQBu4R?mode=gi_t  302
