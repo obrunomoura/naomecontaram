@@ -2,15 +2,17 @@
 # Mostram a mesma página, mas com um caminho próprio, para o
 # Web Analytics separar as visitas por origem (relatório "Paths").
 # ig = Instagram, tt = TikTok, yt = canal do YouTube,
-# vd = descrição dos vídeos, wa = WhatsApp
+# vd = descrição dos vídeos, wa = WhatsApp, tg = Telegram
 /ig  /  200
 /tt  /  200
 /yt  /  200
 /vd  /  200
 /wa  /  200
+/tg  /  200
 
-# Links de SAÍDA: atalhos que levam direto para o grupo de promoções.
+# Links de SAÍDA: atalhos que levam direto para os grupos de ofertas.
 # Se o convite do grupo mudar, troque aqui e no index.html.
 /whatsapp   https://chat.whatsapp.com/BigDtYu1N9v0a0xTMQBu4R?mode=gi_t  302
 /grupo      https://chat.whatsapp.com/BigDtYu1N9v0a0xTMQBu4R?mode=gi_t  302
 /promocoes  https://chat.whatsapp.com/BigDtYu1N9v0a0xTMQBu4R?mode=gi_t  302
+/telegram   https://t.me/naomecontaram                                   302
