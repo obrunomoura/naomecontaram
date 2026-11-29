@@ -1,4 +1,13 @@
-# Links curtos para usar em bios, vídeos e stories.
+# Links de ENTRADA (o que vai na bio de cada rede).
+# Mostram a mesma página, mas com um caminho próprio, para o
+# Web Analytics separar as visitas por origem (relatório "Paths").
+/de/instagram  /  200
+/de/tiktok     /  200
+/de/youtube    /  200
+/de/video      /  200
+/de/whatsapp   /  200
+
+# Links de SAÍDA: atalhos que levam direto para cada rede.
 # Se o convite do grupo mudar, troque aqui e no index.html.
 /youtube    https://www.youtube.com/@EssaNaoMeContaram                  302
 /yt         https://www.youtube.com/@EssaNaoMeContaram                  302
