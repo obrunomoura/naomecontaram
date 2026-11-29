@@ -39,11 +39,14 @@ o relatório **Paths** mostra quantas visitas vieram de cada um.
 
 | Onde colocar | Link |
 |---|---|
-| Bio do Instagram | `naomecontaram.com.br/de/instagram` |
-| Bio do TikTok | `naomecontaram.com.br/de/tiktok` |
-| Links do canal no YouTube | `naomecontaram.com.br/de/youtube` |
-| Descrição dos vídeos do YouTube | `naomecontaram.com.br/de/video` |
-| Descrição do grupo do WhatsApp | `naomecontaram.com.br/de/whatsapp` |
+| Bio do Instagram | `naomecontaram.com.br/i` |
+| Bio do TikTok | `naomecontaram.com.br/t` |
+| Links do canal no YouTube | `naomecontaram.com.br/y` |
+| Descrição dos vídeos do YouTube | `naomecontaram.com.br/v` |
+| Descrição do grupo do WhatsApp | `naomecontaram.com.br/w` |
+
+No Instagram e nos links do canal do YouTube, use o campo **Título** do link
+com o texto `naomecontaram.com.br`: assim o caminho fica invisível no perfil.
 
 ## Deploy
 
