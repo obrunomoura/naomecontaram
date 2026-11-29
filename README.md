@@ -28,6 +28,7 @@ brand/             # arquivos originais da identidade visual
 | Caminho | Destino |
 |---|---|
 | `/whatsapp`, `/grupo`, `/promocoes` | Grupo de promoções no WhatsApp |
+| `/telegram` | Canal de ofertas no Telegram |
 
 ## Links de entrada (para métricas)
 
@@ -41,6 +42,7 @@ o relatório **Paths** mostra quantas visitas vieram de cada um.
 | Links do canal no YouTube | `naomecontaram.com.br/yt` |
 | Descrição dos vídeos do YouTube | `naomecontaram.com.br/vd` |
 | Descrição do grupo do WhatsApp | `naomecontaram.com.br/wa` |
+| Descrição do canal do Telegram | `naomecontaram.com.br/tg` |
 
 No Instagram e nos links do canal do YouTube, use o campo **Título** do link
 com o texto `naomecontaram.com.br`: assim o caminho fica invisível no perfil.
