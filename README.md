@@ -29,6 +29,7 @@ brand/             # arquivos originais da identidade visual
 |---|---|
 | `/whatsapp`, `/grupo`, `/promocoes` | Grupo de promoções no WhatsApp |
 | `/telegram` | Canal de ofertas no Telegram |
+| `/canal` | Canal de ofertas no WhatsApp |
 
 ## Links de entrada (para métricas)
 
