@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Não Me Contaram — mas eu te conto!</title>
-<meta name="description" content="Grupos de ofertas no WhatsApp e no Telegram, e todos os links do Não Me Contaram: YouTube, Instagram e TikTok.">
+<meta name="description" content="Siga o Não Me Contaram no YouTube, Instagram e TikTok. Achadinhos e grupos de ofertas também estão aqui.">
 <link rel="canonical" href="https://naomecontaram.com.br/">
 <meta name="theme-color" content="#2a124e">
 <meta name="color-scheme" content="dark">
@@ -13,7 +13,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Não Me Contaram">
 <meta property="og:title" content="Não Me Contaram — mas eu te conto!">
-<meta property="og:description" content="Grupos de ofertas no WhatsApp e no Telegram, além do YouTube, Instagram e TikTok. Tudo num lugar só.">
+<meta property="og:description" content="YouTube, Instagram e TikTok do Não Me Contaram, mais os achadinhos e grupos de ofertas. Tudo num lugar só.">
 <meta property="og:url" content="https://naomecontaram.com.br/">
 <meta property="og:image" content="https://naomecontaram.com.br/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -92,37 +92,37 @@ img,svg{display:block}
 .tagline{display:flex;align-items:center;gap:7px;margin:0;font-size:.92rem;font-weight:600;color:var(--muted)}
 .tagline::before{content:"";width:16px;height:3px;border-radius:3px;background:var(--yellow)}
 
-.section-title{margin:28px 4px 12px;font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px}
-.section-title::after{content:"";flex:1;height:1px;background:var(--line)}
+/* main: socials */
+.lead{text-align:center;margin:0 0 14px}
+.lead h2{margin:0;font-size:clamp(1.6rem,7vw,2rem);font-weight:700;line-height:1.1}
+.lead h2 span{color:var(--yellow)}
 
-/* offers: the main thing */
-.offers-head{text-align:center;margin:0 0 14px}
-.offers-head h2{margin:0;font-size:clamp(1.6rem,7vw,2rem);font-weight:700;line-height:1.1}
-.offers-head h2 span{color:var(--yellow)}
-.offers-head p{margin:6px 0 0;color:var(--muted);font-size:1rem;font-weight:500}
-
-.offers{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.offer{
+.cards{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.card{
+  --c:255,255,255;
   display:flex;align-items:center;gap:14px;padding:16px;text-decoration:none;border-radius:24px;
-  background:linear-gradient(135deg,rgba(37,211,102,.2),rgba(250,48,122,.08));
-  border:2px solid rgba(37,211,102,.9);
-  box-shadow:0 14px 36px -18px rgba(37,211,102,.7);
-  transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease;
+  background:linear-gradient(135deg,rgba(var(--c),.2),rgba(250,48,122,.06));
+  border:2px solid rgba(var(--c),.9);
+  box-shadow:0 14px 36px -18px rgba(var(--c),.7);
+  transition:transform .18s ease,box-shadow .18s ease;
   -webkit-tap-highlight-color:transparent;
 }
-.offer:hover{transform:translateY(-2px);box-shadow:0 18px 40px -16px rgba(37,211,102,.85)}
-.offer:active{transform:translateY(0) scale(.99)}
-.offer:focus-visible{outline:3px solid var(--white);outline-offset:3px}
-.offer .icon{width:56px;height:56px;border-radius:16px}
-.offer .icon svg{width:32px;height:32px}
-.offer .title{font-size:1.2rem}
+.card:hover{transform:translateY(-2px);box-shadow:0 18px 40px -16px rgba(var(--c),.85)}
+.card:active{transform:translateY(0) scale(.99)}
+.card:focus-visible{outline:3px solid var(--white);outline-offset:3px}
+.card .icon{width:56px;height:56px;border-radius:16px}
+.card .icon svg{width:32px;height:32px}
+.card .title{font-size:1.2rem}
+.card .sub,.row .sub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cards li,.groups li{min-width:0}
 .cta{
   flex:none;align-self:center;padding:10px 14px;border-radius:999px;font-size:.95rem;font-weight:700;
-  background:var(--wa);color:#fff;white-space:nowrap;
+  background:rgb(var(--c));color:#fff;white-space:nowrap;
 }
-.offer--tg{border-color:rgba(34,158,217,.9);background:linear-gradient(135deg,rgba(34,158,217,.2),rgba(250,48,122,.08));box-shadow:0 14px 36px -18px rgba(34,158,217,.7)}
-.offer--tg:hover{box-shadow:0 18px 40px -16px rgba(34,158,217,.85)}
-.offer--tg .cta{background:var(--tg);color:#fff}
+.card--yt{--c:255,0,51}
+.card--ig{--c:225,48,108}
+.card--tt{--c:37,244,238}
+.card--tt .cta{color:#111}
 
 .icon{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center}
 .icon svg{width:26px;height:26px}
@@ -131,26 +131,41 @@ img,svg{display:block}
 .i-tt{background:#111;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
 .i-wa{background:var(--wa)}
 .i-tg{background:var(--tg)}
+.i-ach{background:var(--yellow)}
 .text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .title{font-size:1.1rem;font-weight:600;line-height:1.2}
 .sub{font-size:.92rem;font-weight:500;color:var(--muted)}
 
-.note{margin:12px 6px 0;font-size:.8rem;line-height:1.45;color:var(--muted);text-align:center;opacity:.85}
+.section-title{margin:30px 4px 12px;font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px}
+.section-title::after{content:"";flex:1;height:1px;background:var(--line)}
 
-/* socials: compact row */
-.socials{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.social{
-  display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 6px 12px;text-decoration:none;text-align:center;
+/* secondary: offers */
+.row{
+  display:flex;align-items:center;gap:12px;padding:12px 14px 12px 12px;text-decoration:none;
   background:var(--card);border:1.5px solid var(--line);border-radius:18px;
   transition:transform .18s ease,background-color .18s ease,border-color .18s ease;
   -webkit-tap-highlight-color:transparent;
 }
-.social:hover{background:var(--card-hover);border-color:rgba(250,48,122,.7);transform:translateY(-2px)}
-.social:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
-.social .icon{width:44px;height:44px;border-radius:13px}
-.social .icon svg{width:24px;height:24px}
-.social .title{font-size:.98rem}
-.social .sub{font-size:.75rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row:hover{background:var(--card-hover);border-color:rgba(245,176,47,.7);transform:translateY(-2px)}
+.row:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.row .icon{width:44px;height:44px;border-radius:13px}
+.row .icon svg{width:24px;height:24px}
+.row .title{font-size:1.02rem}
+.row .sub{font-size:.85rem}
+.arrow{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.55}
+
+.groups{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{
+  display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 4px 10px;text-decoration:none;text-align:center;
+  background:var(--card);border:1.5px solid var(--line);border-radius:16px;
+  transition:transform .18s ease,background-color .18s ease,border-color .18s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.tile:hover{background:var(--card-hover);border-color:rgba(245,176,47,.7);transform:translateY(-2px)}
+.tile:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.tile .icon{width:38px;height:38px;border-radius:11px}
+.tile .icon svg{width:21px;height:21px}
+.tile .title{font-size:.86rem;line-height:1.15}
 
 .share{
   display:flex;align-items:center;justify-content:center;gap:8px;margin:28px auto 0;padding:10px 18px;
@@ -164,17 +179,18 @@ img,svg{display:block}
 .footer{margin-top:24px;text-align:center;font-size:.82rem;color:var(--muted);opacity:.8}
 
 @media (max-width:380px){
-  .offer{padding:14px 12px;gap:12px}
-  .offer .icon{width:48px;height:48px}
-  .offer .title{font-size:1.08rem}
-  .cta{padding:9px 11px;font-size:.88rem}
+  .card{padding:14px 12px;gap:12px}
+  .card .icon{width:48px;height:48px}
+  .card .title{font-size:1.08rem}
+  .cta{padding:9px 11px;font-size:.86rem}
+  .card .sub{font-size:.84rem}
 }
 
 /* entrance */
 @media (prefers-reduced-motion:no-preference){
-  .hero,.offers-head,.offers li,.note,.section-title,.socials li,.share{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
-  .offers li:nth-child(2){animation-delay:.06s}.offers li:nth-child(3){animation-delay:.1s}
-  .redes .section-title,.socials li{animation-delay:.14s}
+  .hero,.lead,.cards li,.section-title,.row,.groups li,.share{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+  .cards li:nth-child(2){animation-delay:.06s}.cards li:nth-child(3){animation-delay:.1s}
+  .ofertas .section-title,.row,.groups li{animation-delay:.16s}
   @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -206,54 +222,59 @@ img,svg{display:block}
   </header>
 
   <main>
-    <section aria-labelledby="t-ofertas">
-      <div class="offers-head">
-        <h2 id="t-ofertas">Grupos de <span>ofertas e cupons</span></h2>
+    <section aria-labelledby="t-redes">
+      <div class="lead">
+        <h2 id="t-redes">Me acompanhe nas <span>redes</span></h2>
       </div>
-      <ul class="offers">
+      <ul class="cards">
         <li>
-          <a class="offer" href="https://chat.whatsapp.com/BigDtYu1N9v0a0xTMQBu4R?mode=gi_t" target="_blank" rel="noopener" data-link="whatsapp">
-            <span class="icon i-wa" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" d="M4.2 19.8l1.1-3.6A8.2 8.2 0 1 1 8.4 19z"/><path fill="#fff" d="M9.3 7.6c.3-.2.7-.2.9.1l1 1.6c.2.3.1.6-.1.9l-.6.6c.6 1.2 1.5 2.1 2.7 2.7l.6-.6c.3-.2.6-.3.9-.1l1.6 1c.3.2.4.6.1.9l-.6.8c-.5.6-1.3.8-2 .5-2.6-1-4.6-3-5.6-5.6-.3-.7-.1-1.5.5-2z"/></svg></span>
-            <span class="text"><span class="title">Grupo no WhatsApp</span><span class="sub">Ofertas e cupons</span></span>
-            <span class="cta">Entrar</span>
+          <a class="card card--yt" href="https://www.youtube.com/@EssaNaoMeContaram" target="_blank" rel="noopener" data-link="youtube">
+            <span class="icon i-yt" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#fff" d="M8.6 7.2v9.6L17 12z"/></svg></span>
+            <span class="text"><span class="title">YouTube</span><span class="sub">@EssaNaoMeContaram</span></span>
+            <span class="cta">Inscrever-se</span>
           </a>
         </li>
         <li>
-          <a class="offer offer--tg" href="https://t.me/naomecontaram" target="_blank" rel="noopener" data-link="telegram">
-            <span class="icon i-tg" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#fff" d="M20.6 4.2 2.9 11c-1.2.5-1.2 1.2-.2 1.5l4.5 1.4 1.7 5.3c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-14.2c.3-1.2-.5-1.8-1.4-1.6zM8.3 13.6l9.6-6.1c.5-.3.9-.1.5.2l-8.1 7.3-.3 3.4z"/></svg></span>
-            <span class="text"><span class="title">Canal no Telegram</span><span class="sub">Ofertas e cupons</span></span>
-            <span class="cta">Entrar</span>
+          <a class="card card--ig" href="https://www.instagram.com/naomecontaram_/" target="_blank" rel="noopener" data-link="instagram">
+            <span class="icon i-ig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="#fff" stroke="none"/></svg></span>
+            <span class="text"><span class="title">Instagram</span><span class="sub">@naomecontaram_</span></span>
+            <span class="cta">Seguir</span>
           </a>
         </li>
         <li>
-          <a class="offer" href="https://whatsapp.com/channel/0029VbED4YHC1Fu3FL0eqH08" target="_blank" rel="noopener" data-link="whatsapp-canal">
-            <span class="icon i-wa" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" d="M4.2 19.8l1.1-3.6A8.2 8.2 0 1 1 8.4 19z"/><path fill="#fff" d="M9.3 7.6c.3-.2.7-.2.9.1l1 1.6c.2.3.1.6-.1.9l-.6.6c.6 1.2 1.5 2.1 2.7 2.7l.6-.6c.3-.2.6-.3.9-.1l1.6 1c.3.2.4.6.1.9l-.6.8c-.5.6-1.3.8-2 .5-2.6-1-4.6-3-5.6-5.6-.3-.7-.1-1.5.5-2z"/></svg></span>
-            <span class="text"><span class="title">Canal no WhatsApp</span><span class="sub">Ofertas e cupons</span></span>
+          <a class="card card--tt" href="https://www.tiktok.com/@naomecontaram" target="_blank" rel="noopener" data-link="tiktok">
+            <span class="icon i-tt" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path stroke="#25f4ee" d="M13.2 3.6v11a3.4 3.4 0 1 1-3.4-3.4M13.2 3.6c.4 2.4 2.2 4.2 4.8 4.4" transform="translate(-.8 -.6)"/><path stroke="#fe2c55" d="M13.2 3.6v11a3.4 3.4 0 1 1-3.4-3.4M13.2 3.6c.4 2.4 2.2 4.2 4.8 4.4" transform="translate(.8 .6)"/><path stroke="#fff" d="M13.2 3.6v11a3.4 3.4 0 1 1-3.4-3.4M13.2 3.6c.4 2.4 2.2 4.2 4.8 4.4"/></svg></span>
+            <span class="text"><span class="title">TikTok</span><span class="sub">@naomecontaram</span></span>
             <span class="cta">Seguir</span>
           </a>
         </li>
       </ul>
     </section>
 
-    <section class="redes" aria-labelledby="t-redes">
-      <h2 class="section-title" id="t-redes">Me acompanhe</h2>
-      <ul class="socials">
+    <section class="ofertas" aria-labelledby="t-ofertas">
+      <h2 class="section-title" id="t-ofertas">Ofertas e cupons</h2>
+      <a class="row" href="https://achadinhos.naomecontaram.com.br/" data-link="achadinhos">
+        <span class="icon i-ach" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#1f0c3c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></span>
+        <span class="text"><span class="title">Achadinhos</span><span class="sub">achadinhos.naomecontaram.com.br</span></span>
+        <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <ul class="groups">
         <li>
-          <a class="social" href="https://www.youtube.com/@EssaNaoMeContaram" target="_blank" rel="noopener" data-link="youtube" aria-label="YouTube @EssaNaoMeContaram">
-            <span class="icon i-yt" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#fff" d="M8.6 7.2v9.6L17 12z"/></svg></span>
-            <span class="title">YouTube</span>
+          <a class="tile" href="https://chat.whatsapp.com/BigDtYu1N9v0a0xTMQBu4R?mode=gi_t" target="_blank" rel="noopener" data-link="whatsapp" aria-label="Grupo de ofertas no WhatsApp">
+            <span class="icon i-wa" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" d="M4.2 19.8l1.1-3.6A8.2 8.2 0 1 1 8.4 19z"/><path fill="#fff" d="M9.3 7.6c.3-.2.7-.2.9.1l1 1.6c.2.3.1.6-.1.9l-.6.6c.6 1.2 1.5 2.1 2.7 2.7l.6-.6c.3-.2.6-.3.9-.1l1.6 1c.3.2.4.6.1.9l-.6.8c-.5.6-1.3.8-2 .5-2.6-1-4.6-3-5.6-5.6-.3-.7-.1-1.5.5-2z"/></svg></span>
+            <span class="title">Grupo<br>WhatsApp</span>
           </a>
         </li>
         <li>
-          <a class="social" href="https://www.instagram.com/naomecontaram_/" target="_blank" rel="noopener" data-link="instagram" aria-label="Instagram @naomecontaram_">
-            <span class="icon i-ig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="#fff" stroke="none"/></svg></span>
-            <span class="title">Instagram</span>
+          <a class="tile" href="https://t.me/naomecontaram" target="_blank" rel="noopener" data-link="telegram" aria-label="Canal de ofertas no Telegram">
+            <span class="icon i-tg" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#fff" d="M20.6 4.2 2.9 11c-1.2.5-1.2 1.2-.2 1.5l4.5 1.4 1.7 5.3c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-14.2c.3-1.2-.5-1.8-1.4-1.6zM8.3 13.6l9.6-6.1c.5-.3.9-.1.5.2l-8.1 7.3-.3 3.4z"/></svg></span>
+            <span class="title">Canal<br>Telegram</span>
           </a>
         </li>
         <li>
-          <a class="social" href="https://www.tiktok.com/@naomecontaram" target="_blank" rel="noopener" data-link="tiktok" aria-label="TikTok @naomecontaram">
-            <span class="icon i-tt" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path stroke="#25f4ee" d="M13.2 3.6v11a3.4 3.4 0 1 1-3.4-3.4M13.2 3.6c.4 2.4 2.2 4.2 4.8 4.4" transform="translate(-.8 -.6)"/><path stroke="#fe2c55" d="M13.2 3.6v11a3.4 3.4 0 1 1-3.4-3.4M13.2 3.6c.4 2.4 2.2 4.2 4.8 4.4" transform="translate(.8 .6)"/><path stroke="#fff" d="M13.2 3.6v11a3.4 3.4 0 1 1-3.4-3.4M13.2 3.6c.4 2.4 2.2 4.2 4.8 4.4"/></svg></span>
-            <span class="title">TikTok</span>
+          <a class="tile" href="https://whatsapp.com/channel/0029VbED4YHC1Fu3FL0eqH08" target="_blank" rel="noopener" data-link="whatsapp-canal" aria-label="Canal de ofertas no WhatsApp">
+            <span class="icon i-wa" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" d="M4.2 19.8l1.1-3.6A8.2 8.2 0 1 1 8.4 19z"/><path fill="#fff" d="M9.3 7.6c.3-.2.7-.2.9.1l1 1.6c.2.3.1.6-.1.9l-.6.6c.6 1.2 1.5 2.1 2.7 2.7l.6-.6c.3-.2.6-.3.9-.1l1.6 1c.3.2.4.6.1.9l-.6.8c-.5.6-1.3.8-2 .5-2.6-1-4.6-3-5.6-5.6-.3-.7-.1-1.5.5-2z"/></svg></span>
+            <span class="title">Canal<br>WhatsApp</span>
           </a>
         </li>
       </ul>
