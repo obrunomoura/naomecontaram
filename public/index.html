@@ -192,12 +192,46 @@ img,svg{display:block}
   .card .sub{font-size:.84rem}
 }
 
+/* socials: separate panel, vertical tiles */
+.redes{margin-top:34px}
+.panel{
+  position:relative;padding:20px 14px 16px;border-radius:28px;
+  background:linear-gradient(180deg,rgba(250,48,122,.10),rgba(255,255,255,.03));
+  border:1.5px solid rgba(250,48,122,.35);
+}
+.panel-head{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 16px}
+.panel-head h2{margin:0;font-size:1.25rem;font-weight:700;line-height:1.1;text-align:center}
+.panel-head h2 span{color:var(--pink)}
+.panel-head::before,.panel-head::after{content:"";flex:1;max-width:48px;height:3px;border-radius:3px;background:var(--yellow);opacity:.8}
+.socials{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.socials li{min-width:0}
+.social{
+  --c:255,255,255;
+  display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;padding:16px 6px 12px;text-decoration:none;text-align:center;
+  background:rgba(22,8,44,.55);border:1.5px solid rgba(var(--c),.45);border-radius:20px;
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.social:hover{transform:translateY(-3px);border-color:rgba(var(--c),.95);box-shadow:0 14px 30px -16px rgba(var(--c),.8)}
+.social:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.social .icon{width:54px;height:54px;border-radius:17px;margin-bottom:2px}
+.social .icon svg{width:30px;height:30px}
+.social .title{font-size:1rem}
+.social .sub{font-size:.74rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.social .pill{margin-top:6px;padding:6px 10px;border-radius:999px;font-size:.78rem;font-weight:700;background:rgb(var(--c));color:#fff;white-space:nowrap}
+.social--ig{--c:225,48,108}
+.social--tt{--c:37,244,238}
+.social--tt .pill{color:#111}
+.social--yt{--c:255,0,51}
+@media (max-width:440px){.social .sub{display:none}.social .pill{margin-top:4px}}
+@media (max-width:360px){.social .pill{padding:5px 8px;font-size:.72rem}.social .icon{width:48px;height:48px}}
+
 /* entrance */
 @media (prefers-reduced-motion:no-preference){
   .hero,.lead,.cards li,.section-title,.share{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
   .cards li:nth-child(2){animation-delay:.06s}.cards li:nth-child(3){animation-delay:.1s}
   .cards li:nth-child(4){animation-delay:.14s}
-  .redes .section-title,.redes .cards li{animation-delay:.18s}
+  .panel,.socials li{animation:rise .5s cubic-bezier(.2,.7,.2,1) .18s both}
   @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -266,30 +300,35 @@ img,svg{display:block}
     </section>
 
     <section class="redes" aria-labelledby="t-redes">
-      <h2 class="section-title" id="t-redes">Me acompanhe nas redes</h2>
-      <ul class="cards">
-        <li>
-          <a class="card card--ig" href="https://www.instagram.com/naomecontaram_/" target="_blank" rel="noopener" data-link="instagram">
-            <span class="icon i-ig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="#fff" stroke="none"/></svg></span>
-            <span class="text"><span class="title">Instagram</span><span class="sub">@naomecontaram_</span></span>
-            <span class="cta">Seguir</span>
-          </a>
-        </li>
-        <li>
-          <a class="card card--tt" href="https://www.tiktok.com/@naomecontaram" target="_blank" rel="noopener" data-link="tiktok">
-            <span class="icon i-tt" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path stroke="#25f4ee" d="M13.2 3.6v11a3.4 3.4 0 1 1-3.4-3.4M13.2 3.6c.4 2.4 2.2 4.2 4.8 4.4" transform="translate(-.8 -.6)"/><path stroke="#fe2c55" d="M13.2 3.6v11a3.4 3.4 0 1 1-3.4-3.4M13.2 3.6c.4 2.4 2.2 4.2 4.8 4.4" transform="translate(.8 .6)"/><path stroke="#fff" d="M13.2 3.6v11a3.4 3.4 0 1 1-3.4-3.4M13.2 3.6c.4 2.4 2.2 4.2 4.8 4.4"/></svg></span>
-            <span class="text"><span class="title">TikTok</span><span class="sub">@naomecontaram</span></span>
-            <span class="cta">Seguir</span>
-          </a>
-        </li>
-        <li>
-          <a class="card card--yt" href="https://www.youtube.com/@EssaNaoMeContaram" target="_blank" rel="noopener" data-link="youtube">
-            <span class="icon i-yt" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#fff" d="M8.6 7.2v9.6L17 12z"/></svg></span>
-            <span class="text"><span class="title">YouTube</span><span class="sub">@essanaomecontaram</span></span>
-            <span class="cta">Inscrever-se</span>
-          </a>
-        </li>
-      </ul>
+      <div class="panel">
+        <div class="panel-head"><h2 id="t-redes">Me acompanhe nas <span>redes</span></h2></div>
+        <ul class="socials">
+          <li>
+            <a class="social social--ig" href="https://www.instagram.com/naomecontaram_/" target="_blank" rel="noopener" data-link="instagram" aria-label="Instagram @naomecontaram_">
+              <span class="icon i-ig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="#fff" stroke="none"/></svg></span>
+              <span class="title">Instagram</span>
+              <span class="sub">@naomecontaram_</span>
+              <span class="pill">Seguir</span>
+            </a>
+          </li>
+          <li>
+            <a class="social social--tt" href="https://www.tiktok.com/@naomecontaram" target="_blank" rel="noopener" data-link="tiktok" aria-label="TikTok @naomecontaram">
+              <span class="icon i-tt" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path stroke="#25f4ee" d="M13.2 3.6v11a3.4 3.4 0 1 1-3.4-3.4M13.2 3.6c.4 2.4 2.2 4.2 4.8 4.4" transform="translate(-.8 -.6)"/><path stroke="#fe2c55" d="M13.2 3.6v11a3.4 3.4 0 1 1-3.4-3.4M13.2 3.6c.4 2.4 2.2 4.2 4.8 4.4" transform="translate(.8 .6)"/><path stroke="#fff" d="M13.2 3.6v11a3.4 3.4 0 1 1-3.4-3.4M13.2 3.6c.4 2.4 2.2 4.2 4.8 4.4"/></svg></span>
+              <span class="title">TikTok</span>
+              <span class="sub">@naomecontaram</span>
+              <span class="pill">Seguir</span>
+            </a>
+          </li>
+          <li>
+            <a class="social social--yt" href="https://www.youtube.com/@EssaNaoMeContaram" target="_blank" rel="noopener" data-link="youtube" aria-label="YouTube @essanaomecontaram">
+              <span class="icon i-yt" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#fff" d="M8.6 7.2v9.6L17 12z"/></svg></span>
+              <span class="title">YouTube</span>
+              <span class="sub">@essanaomecontaram</span>
+              <span class="pill">Inscrever</span>
+            </a>
+          </li>
+        </ul>
+      </div>
     </section>
 
     <button class="share" type="button" id="share" hidden>
