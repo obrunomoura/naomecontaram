@@ -34,7 +34,7 @@
 <style>
 @font-face{font-family:"Fredoka";font-style:normal;font-weight:500 700;font-display:swap;src:url(/fredoka-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{
-  --bg:#2a124e;--bg-deep:#1f0c3c;--pink:#fa307a;--yellow:#f5b02f;--white:#fdfdfd;
+  --bg:#2a124e;--ring:#3d1d70;--bg-deep:#1f0c3c;--pink:#f5317f;--yellow:#f5b031;--white:#fdfdfd;
   --muted:#c9bfdc;--card:rgba(255,255,255,.06);--card-hover:rgba(255,255,255,.1);--line:rgba(255,255,255,.12);
   --wa:#25d366;--tg:#229ed9;
   --radius:20px;--font:"Fredoka",ui-rounded,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
@@ -44,53 +44,33 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{
   margin:0;min-height:100vh;min-height:100dvh;font-family:var(--font);color:var(--white);
   background-color:var(--bg);
-  background-image:
-    radial-gradient(ellipse 80% 55% at 50% 0%,rgba(250,48,122,.14),transparent 70%),
-    linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
-  background-size:100% 100%,44px 44px,44px 44px;
-  background-attachment:fixed;
   -webkit-font-smoothing:antialiased;overflow-x:hidden;
 }
 a{color:inherit}
 img,svg{display:block}
 
-/* decorative doodles */
-.doodles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.doodle{position:absolute;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.d-q1{top:9%;left:7%;width:44px;color:var(--white);opacity:.85}
-.d-lens{top:24%;left:15%;width:96px;color:var(--pink)}
-.d-bulb{top:47%;left:6%;width:96px;color:var(--yellow)}
-.d-q2{top:70%;left:14%;width:36px;color:var(--pink)}
-.d-q3{top:14%;left:30%;width:30px;color:var(--white);opacity:.25}
-.d-q4{top:11%;right:8%;width:40px;color:var(--pink)}
-.d-planet{top:26%;right:13%;width:150px;color:var(--yellow)}
-.d-atom{top:47%;right:5%;width:130px;color:var(--pink)}
-.d-glass{top:68%;right:15%;width:72px;color:#d9d2e6}
-.d-q5{top:80%;right:30%;width:30px;color:var(--white);opacity:.25}
-.doodle circle[r="1.6"]{fill:currentColor;stroke:none}
-@media (max-width:1023px){
-  .doodle{opacity:.18!important;transform:scale(.6)}
-  .d-q1{top:2%;left:2%}.d-lens{top:12%;left:-4%}.d-bulb{top:58%;left:-6%}.d-q2{top:84%;left:6%}
-  .d-q4{top:2%;right:3%}.d-planet{top:10%;right:-10%}.d-atom{top:52%;right:-10%}.d-glass{top:82%;right:2%}
-  .d-q3,.d-q5{display:none}
+/* channel rings (same as the channel covers) */
+.rings{position:fixed;inset:0;z-index:0;pointer-events:none;
+  --cx:50%;--cy:92px;--band:34px;--r0:calc(var(--band)*3);
+  background:
+    radial-gradient(circle at var(--cx) var(--cy),var(--bg) 0 var(--r0),transparent var(--r0)),
+    repeating-radial-gradient(circle at var(--cx) var(--cy),var(--bg) 0 calc(var(--band) - .5px),var(--ring) var(--band) calc(var(--band)*2 - .5px),var(--bg) calc(var(--band)*2));
 }
-@media (max-width:599px){
-  .d-planet,.d-atom,.d-lens,.d-bulb{display:none}
-}
+.rings::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(42,18,78,.4) 80%,rgba(42,18,78,.65))}
+@media (min-width:768px){.rings{--cy:130px;--band:62px}}
 
 /* layout */
 .page{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:clamp(20px,4vh,48px) 16px 40px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
 
-/* compact header */
-.hero{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:24px}
-.avatar{flex:none;width:56px;height:56px;border-radius:16px}
-.brand{display:flex;flex-direction:column;gap:3px}
-.wordmark{margin:0;line-height:1;font-weight:700;letter-spacing:-.01em;font-size:1.45rem}
-.wordmark .w1{color:var(--white)}
-.wordmark .w2{color:var(--pink)}
-.tagline{display:flex;align-items:center;gap:7px;margin:0;font-size:.92rem;font-weight:600;color:var(--muted)}
-.tagline::before{content:"";width:16px;height:3px;border-radius:3px;background:var(--yellow)}
+/* header: channel wordmark with speech bubble */
+.hero{display:flex;align-items:center;justify-content:center;gap:14px;margin:6px 0 30px}
+.avatar{flex:none;width:clamp(58px,17vw,78px);height:auto;aspect-ratio:1;border-radius:20px;box-shadow:0 10px 26px -12px rgba(0,0,0,.6)}
+.wordmark{margin:0;display:flex;flex-direction:column;align-items:flex-start;font-weight:700;line-height:.92;letter-spacing:-.01em}
+.wordmark .l1{display:flex;align-items:center;gap:8px}
+.wordmark .w1{color:var(--white);font-size:clamp(1.55rem,7.4vw,2.15rem)}
+.wordmark .w2{color:var(--pink);font-size:clamp(2.35rem,11.6vw,3.35rem)}
+.bubble{position:relative;top:-.15em;padding:.32em .7em .36em;border-radius:999px;background:var(--yellow);color:var(--bg);font-size:clamp(.66rem,3vw,.86rem);font-weight:700;letter-spacing:0;white-space:nowrap}
+.bubble::after{content:"";position:absolute;left:.7em;bottom:-.5em;width:.95em;height:.62em;background:var(--yellow);clip-path:polygon(0 0,100% 0,8% 100%)}
 
 /* main: socials */
 .lead{text-align:center;margin:0 0 14px}
@@ -101,7 +81,7 @@ img,svg{display:block}
 .card{
   --c:255,255,255;
   display:flex;align-items:center;gap:14px;padding:16px;text-decoration:none;border-radius:24px;
-  background:linear-gradient(135deg,rgba(var(--c),.2),rgba(250,48,122,.06));
+  background:linear-gradient(135deg,rgba(var(--c),.22),rgba(var(--c),.06)),rgba(36,14,68,.92);
   border:2px solid rgba(var(--c),.9);
   box-shadow:0 14px 36px -18px rgba(var(--c),.7);
   transition:transform .18s ease,box-shadow .18s ease;
@@ -174,11 +154,12 @@ img,svg{display:block}
 .tile .title{font-size:.86rem;line-height:1.15}
 
 .share{
+  position:relative;
   display:flex;align-items:center;justify-content:center;gap:8px;margin:28px auto 0;padding:10px 18px;
-  font:600 .95rem var(--font);color:var(--white);background:transparent;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;
+  font:600 .95rem var(--font);color:var(--white);background:rgba(36,14,68,.85);border:1.5px solid var(--line);border-radius:999px;cursor:pointer;
   transition:border-color .18s ease,background-color .18s ease;
 }
-.share:hover{border-color:var(--pink);background:rgba(250,48,122,.1)}
+.share:hover{border-color:var(--pink);background:rgba(245,49,127,.12)}
 .share:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
 .share svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 
@@ -196,8 +177,8 @@ img,svg{display:block}
 .redes{margin-top:34px}
 .panel{
   position:relative;padding:20px 14px 16px;border-radius:28px;
-  background:linear-gradient(180deg,rgba(250,48,122,.10),rgba(255,255,255,.03));
-  border:1.5px solid rgba(250,48,122,.35);
+  background:linear-gradient(180deg,rgba(245,49,127,.14),rgba(245,49,127,.04)),rgba(36,14,68,.92);
+  border:1.5px solid rgba(245,49,127,.45);
 }
 .panel-head{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 16px}
 .panel-head h2{margin:0;font-size:1.25rem;font-weight:700;line-height:1.1;text-align:center}
@@ -240,26 +221,12 @@ img,svg{display:block}
 </head>
 <body>
 
-<div class="doodles" aria-hidden="true">
-  <svg class="doodle d-q1" viewBox="0 0 24 36"><path d="M4 9a8 8 0 1 1 11.5 7.2c-2.3 1.1-3.5 2.6-3.5 5v1.3"/><circle cx="12" cy="31" r="1.6"/></svg>
-  <svg class="doodle d-lens" viewBox="0 0 48 48"><circle cx="20" cy="20" r="14"/><path d="M30.5 30.5 44 44"/></svg>
-  <svg class="doodle d-bulb" viewBox="0 0 48 48"><path d="M17 33c0-4-7-8-7-16a14 14 0 0 1 28 0c0 8-7 12-7 16z"/><path d="M18 38h12M20 43h8"/></svg>
-  <svg class="doodle d-q2" viewBox="0 0 24 36"><path d="M4 9a8 8 0 1 1 11.5 7.2c-2.3 1.1-3.5 2.6-3.5 5v1.3"/><circle cx="12" cy="31" r="1.6"/></svg>
-  <svg class="doodle d-q3" viewBox="0 0 24 36"><path d="M4 9a8 8 0 1 1 11.5 7.2c-2.3 1.1-3.5 2.6-3.5 5v1.3"/><circle cx="12" cy="31" r="1.6"/></svg>
-  <svg class="doodle d-q4" viewBox="0 0 24 36"><path d="M4 9a8 8 0 1 1 11.5 7.2c-2.3 1.1-3.5 2.6-3.5 5v1.3"/><circle cx="12" cy="31" r="1.6"/></svg>
-  <svg class="doodle d-planet" viewBox="0 0 80 48"><circle cx="40" cy="24" r="13"/><ellipse cx="40" cy="24" rx="36" ry="10" transform="rotate(-14 40 24)"/></svg>
-  <svg class="doodle d-atom" viewBox="0 0 64 64"><ellipse cx="32" cy="32" rx="28" ry="11"/><ellipse cx="32" cy="32" rx="28" ry="11" transform="rotate(60 32 32)"/><ellipse cx="32" cy="32" rx="28" ry="11" transform="rotate(-60 32 32)"/><circle cx="32" cy="32" r="3"/></svg>
-  <svg class="doodle d-glass" viewBox="0 0 40 56"><path d="M6 4h28M6 52h28M10 4c0 14 20 16 20 24S10 38 10 52M30 4c0 14-20 16-20 24s20 10 20 24"/></svg>
-  <svg class="doodle d-q5" viewBox="0 0 24 36"><path d="M4 9a8 8 0 1 1 11.5 7.2c-2.3 1.1-3.5 2.6-3.5 5v1.3"/><circle cx="12" cy="31" r="1.6"/></svg>
-</div>
+<div class="rings" aria-hidden="true"></div>
 
 <div class="page">
   <header class="hero">
-    <img class="avatar" src="/logo-192.webp" srcset="/logo-192.webp 1x, /logo-384.webp 2x" width="56" height="56" alt="Logo do Não Me Contaram" fetchpriority="high">
-    <div class="brand">
-      <h1 class="wordmark"><span class="w1">não me </span><span class="w2">contaram</span></h1>
-      <p class="tagline">mas eu te conto!</p>
-    </div>
+    <img class="avatar" src="/logo-192.webp" srcset="/logo-192.webp 1x, /logo-384.webp 2x" width="78" height="78" alt="Logo do Não Me Contaram" fetchpriority="high">
+    <h1 class="wordmark"><span class="l1"><span class="w1">não me</span><span class="bubble">mas eu te conto!</span></span><span class="w2">contaram</span></h1>
   </header>
 
   <main>
